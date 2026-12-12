@@ -1,0 +1,62 @@
+name: Upload UDE patch to Nexus Mods
+
+# Runs by itself when release/UDE-Patch.zip changes on main: version from VERSION, changelog from
+# CHANGELOG.txt (one line per change). Manual run (Actions tab -> Run workflow) still works as a fallback.
+# Only the small patch is uploaded (changed scripts / plugin since the last 2 GB main file, which Tony
+# uploads himself). It goes to the "UDE Patch" file in Optional files: a new version each time, with
+# the old version archived. The first run creates that file. No file id needs filling in.
+#
+# Needs, in the "nexus" environment (Settings -> Environments -> nexus):
+#   secret   NEXUSMODS_API_KEY  - personal API key from nexusmods.com/settings/api-keys
+
+on:
+  push:
+    branches: [main]
+    paths: [release/UDE-Patch.zip]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version shown on Nexus (empty: the VERSION file)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    environment: nexus
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Release settings
+        id: cfg
+        env:
+          IN_VERSION: ${{ inputs.version }}
+          HAS_KEY: ${{ secrets.NEXUSMODS_API_KEY != '' }}
+        run: |
+          if [ "$HAS_KEY" != "true" ]; then echo "::error::Secret NEXUSMODS_API_KEY is missing in the nexus environment"; exit 1; fi
+          v="$IN_VERSION"; [ -n "$v" ] || v="$(tr -d '\r\n ' < VERSION)"
+          [ -n "$v" ] || { echo "::error::no version (VERSION file empty)"; exit 1; }
+          [ -f release/UDE-Patch.zip ] || { echo "::error::release/UDE-Patch.zip is missing"; exit 1; }
+          unzip -l release/UDE-Patch.zip
+          log="$(tr -d '\r' < CHANGELOG.txt | sed '/^$/d')"
+          d="Patch $v for the main file - install after it (MO2: as its own mod below UDE, or Merge). $(printf '%s' "$log" | paste -sd' ' -)"
+          if [ ${#d} -gt 250 ]; then d="${d:0:246}..."; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          { echo "changelog<<CL_EOF"; printf '%s\n' "$log"; echo "CL_EOF"; } >> "$GITHUB_OUTPUT"
+          echo "description=$d" >> "$GITHUB_OUTPUT"
+
+      - name: Upload patch
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+          VERSION: ${{ steps.cfg.outputs.version }}
+          ZIP: release/UDE-Patch.zip
+          CHANGELOG: ${{ steps.cfg.outputs.changelog }}
+          DESCRIPTION: ${{ steps.cfg.outputs.description }}
+          FILE_NAME: UDE Patch
+        run: python3 .github/scripts/nexus_patch.py

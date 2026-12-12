@@ -1,0 +1,3 @@
+Fixed: draugr, skeletons and other ambush-type enemies spawned by UDE stood idle until the player hit them. They are now woken when they spawn, the way the game wakes its own ambush enemies.
+Covers the main spawner (WalkingDangers49), the dungeon spawner (waiting12) and the White Skeletons summon (SOT_SummonWhiteSkeletons).
+Patch for version 91: install the main file first, then this patch over it.
