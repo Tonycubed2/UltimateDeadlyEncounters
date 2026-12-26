@@ -10,3 +10,7 @@ The main mod is about 1.4 GB, so it is uploaded to Nexus by hand. This repositor
 
 1. Install the UDE main file.
 2. Install the patch over it. In Mod Organizer 2: install it as its own mod and place it below UDE in the left pane, or choose Merge when MO2 asks.
+
+## Source of UDE's SKSE plugin
+
+`Source/SKSE/UDEEventLog` holds the source of `UDEEventLog.dll` (event log and enemy assassins), GPL-3.0-or-later.

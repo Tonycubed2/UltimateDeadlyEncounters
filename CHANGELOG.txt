@@ -1,11 +1,9 @@
-Includes everything from patch 92 (ambush-type draugr and skeletons wake up when spawned).
-Fixed: dungeon encounters every minute in places like Ustengrav. Tactical/Stealth ignored the Odds setting and the reinforcement wait was far shorter than shown.
-Fixed: the MCM "Estimated Cooldown" for reinforcements showed the wrong time.
-MCM: the Tactical/Stealth style is now called "Stealth Based"; the menu says which slider each style uses and greys out the one it ignores.
-New: random cooldown option for "Cooldown Between Encounters" and "Cooldown Before Reinforcements" - a random time from 6 minutes up to a max you choose (6-20, default 11).
-Reworked stealth (Stealth Based only): staying unseen and unhit lowers your detection level over time; sneaking at level 0 halves the encounter odds. Being spotted, hit or starting fights raises it, and at level 3+ encounters come sooner and with one more enemy. Odds Based works as before.
-The hit count now drops by 1 for every minute without being hit.
-New: Bleak Falls Barrow word-wall chest gets the Vampire Slayer Armor and the Duskbane Dagger, only if those mods are installed (no requirement).
-Duskbane Dagger (when installed): 60 + wielder level damage, double vs undead, triple vs vampires and werewolves; works for followers too.
-New: UDE event log. Major events (encounters, spawns, reinforcements, stealth level changes) go to Documents\My Games\Skyrim Special Edition\SKSE\UDE_EventLog.log, started fresh at each save load. Uses the new SKSE\Plugins\UDEEventLog.dll.
-Patch for version 91: install the main file first, then this patch over it (it replaces patch 92).
+Rumiirua Apocalypse quest fixes.
+After you take the Sword of Vanquishing, the objective now tells you where to go: "Kill Raab AlMout in Halldir's Cairn (Falkreath Hold) with the Sword of Vanquishing".
+Raab's map marker now shows right away. He only appeared once you equipped the sword yourself, so the objective had no marker, and if a follower carried and used the sword he never appeared at all. He now appears as soon as the sword leaves the chest.
+Raab can no longer become unkillable: every hit with the sword keeps his protection spell broken, even after loading a save. The chant message still shows once.
+The journal entry "Save Cities from Rumiirua Hordes" now appears (it never did).
+Fixed a script error when reading The Legacy of the Rumiirua if the chest's dungeon map marker could not be found.
+Already took the sword but never equipped it? Raab appears as soon as you equip it.
+Source of UDE's SKSE plugin (UDEEventLog.dll, enemy assassins, GPL-3.0-or-later) is now on GitHub: github.com/Tonycubed2/UltimateDeadlyEncounters
+Patch for version 94: install the main file first, then this patch over it.
