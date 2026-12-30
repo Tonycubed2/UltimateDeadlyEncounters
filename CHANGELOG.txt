@@ -1,3 +1,5 @@
+Fixed the Book Mimic carrying every Apprentice spell tome in the game (it used a merchant list that gives all of them at once). It now drops one random spell tome that fits your level, a 50% chance of a second one, and one ordinary book.
+Includes everything from patch 95:
 Rumiirua Apocalypse quest fixes.
 After you take the Sword of Vanquishing, the objective now tells you where to go: "Kill Raab AlMout in Halldir's Cairn (Falkreath Hold) with the Sword of Vanquishing".
 Raab's map marker now shows right away. He only appeared once you equipped the sword yourself, so the objective had no marker, and if a follower carried and used the sword he never appeared at all. He now appears as soon as the sword leaves the chest.
